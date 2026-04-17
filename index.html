@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo card - HNG stage-1</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <section class="todo__container" data-testid="test-todo-card" id="todoView" >
+      
+    
+      <div class="todo__top">
+        <span
+          data-testid="test-todo-priority-indicator"
+          aria-label="Priority: High"
+        >
+          High
+        </span>
+
+        
+        <ul data-testid="test-todo-tags" role="list">
+          <li data-testid="test-todo-tag-work" class="work">Work</li>
+        </ul>
+      </div>
+
+      
+      <div class="todo__textBox">
+        <h2 data-testid="test-todo-title">Finish UI Assignment</h2>
+
+        <div
+          data-testid="test-todo-collapsible-section"
+          id="todo-desc"
+        >
+          <p data-testid="test-todo-description">
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est,
+            nulla officia, Lorem ipsum dolor sit amet consectetur adipisicing
+            elit. Vitae, asperiores. Lorem Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est,
+            nulla officia, Lorem ipsum dolor sit amet consectetur adipisicing
+            elit. Vit
+          </p>
+        </div>
+
+        <button
+          data-testid="test-todo-expand-toggle"
+          aria-expanded="false"
+          aria-controls="todo-desc"
+        >
+          Show more
+        </button>
+      </div>
+
+      <div class="todo__dates">
+      
+        <time
+          data-testid="test-todo-due-date"
+          datetime="2026-04-15T18:00:00"
+        >
+          Due April 15, 2026
+        </time>
+
+        <time
+          data-testid="test-todo-time-remaining"
+          class="due"
+          aria-live="polite"
+        >
+        </time>
+      </div>
+
+      <div>
+        <span data-testid="test-todo-overdue-indicator"></span>
+      </div>
+
+      <div class="todo__status">
+        <div class="status__flex">
+        <span
+          data-testid="test-todo-status"
+          aria-label="Status: Pending"
+          id="status"
+        >
+          Pending
+        </span>
+        <select
+          data-testid="test-todo-status-control"
+          aria-label="Change task status"
+          id="statusControl"
+        >
+          <option>Pending</option>
+          <option>In Progress</option>
+          <option>Done</option>
+        </select>
+        </div>
+
+
+        <div class="checkbox__div">
+          <input
+            type="checkbox"
+            id="todo-complete"
+            data-testid="test-todo-complete-toggle"
+          />
+          <label for="todo-complete">Mark task as complete</label>
+        </div>
+      </div>
+
+      <div class="todo__buttons">
+        <button
+          data-testid="test-todo-edit-button"
+          aria-label="Edit task"
+          id="editBtn"
+        >
+          Edit
+        </button>
+
+        <button
+          data-testid="test-todo-delete-button"
+          aria-label="Delete task"
+          id="deleteBtn"
+        >
+          Delete
+        </button>
+      </div>
+
+    </section>
+      <!-- EDIT mode starts here -->
+      <form
+        data-testid="test-todo-edit-form"
+        class="todo__editForm"
+        hidden
+        id="todoEditMode"
+      >
+        <!-- Title -->
+         <h2 data-testid="test-todo-title">Edit Form</h2>
+        <input
+          type="text"
+          data-testid="test-todo-edit-title-input"
+          placeholder="Edit title"
+        />
+
+        <!-- Description -->
+        <textarea
+          data-testid="test-todo-edit-description-input"
+          placeholder="Edit description"
+        ></textarea>
+
+        <!-- Priority -->
+        <select data-testid="test-todo-edit-priority-select">
+          <option>Low</option>
+          <option>Medium</option>
+          <option selected>High</option>
+        </select>
+
+        <!-- Due Date -->
+        <input
+          type="date"
+          data-testid="test-todo-edit-due-date-input"
+        />
+
+        <div>
+          <button
+            type="button"
+            data-testid="test-todo-save-button"
+            id="saveBtn"
+          >
+            Save
+          </button>
+
+          <button
+            type="button"
+            data-testid="test-todo-cancel-button"
+            id="cancelBtn"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+  </body>
+</html>

@@ -1,0 +1,266 @@
+:root {
+  --Cream: hsl(30, 38%, 92%);
+  --Grey-500: hsl(234, 12%, 34%);
+  --Grey-400: hsl(212, 6%, 44%);
+  --Grey-200: hsl(200, 2%, 67%);
+  --White: hsl(0, 0%, 100%);
+  --Red: hsl(0, 78%, 62%);
+  --Blue: hsl(212, 86%, 64%);
+  --font: 0.9rem;
+}
+
+@font-face {
+  font-family: "poppins";
+  src: url("./font/Poppins_20260212/Poppins-Light.ttf");
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "poppins";
+  font-size: var(--font);
+  list-style: none;
+  color: var(--Grey-400);
+  outline: none;
+}
+
+body {
+  background-color: var(--Cream);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* CONTAINER */
+.todo__container , .edit___container {
+  background-color: var(--White);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  max-width: 500px;
+  width: 100%;
+  border-top: 4px solid var(--Red);
+  margin: 1rem;
+}
+  #todoEditMode {
+  background-color: var(--White);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  max-width: 500px;
+  width: 100%;
+  margin: 1rem;
+}
+
+/* TOP */
+.todo__top,
+.todo__status,
+.todo__dates {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+
+[data-testid="test-todo-priority-indicator"] {
+  font-weight: bold;
+}
+
+
+.priority-low {
+  color: var(--Grey-200);
+}
+
+.priority-medium {
+  color: var(--Blue);
+}
+
+.priority-high {
+  color: var(--Red);
+}
+
+
+.work {
+  letter-spacing: 0.2rem;
+  font-weight: bold;
+}
+
+.status__flex{
+  display: flex;
+  flex-direction: column;
+}
+
+
+.todo__textBox {
+  margin-block: 0.5rem;
+  border: 1px solid var(--Grey-200);
+  padding: 0.5rem;
+  border-radius: 0.3rem;
+}
+
+.todo__textBox h2 {
+  color: var(--Grey-500);
+  font-size: 1.2rem;
+}
+
+.todo__textBox p {
+  color: var(--Grey-400);
+}
+
+
+[data-testid="test-todo-collapsible-section"] {
+  max-height: 60px;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.expanded {
+  max-height: 500px;
+}
+
+
+[data-testid="test-todo-expand-toggle"] {
+  background: none;
+  color: var(--Blue);
+  border: none;
+  cursor: pointer;
+  margin-top: 0.3rem;
+}
+
+
+.todo__dates {
+  margin-top: 0.5rem;
+}
+
+.due {
+  font-weight: bold;
+}
+
+
+[data-testid="test-todo-overdue-indicator"] {
+  color: var(--Red);
+  font-weight: bold;
+  margin-top: 0.3rem;
+}
+
+
+.todo__status {
+  margin-block: 1rem;
+  flex-wrap: wrap;
+  display: flex;
+}
+
+#status {
+  font-weight: bold;
+  color: var(--Red);
+}
+
+
+.status-pending {
+  color: var(--Red);
+}
+
+.status-progress {
+  color: var(--Blue);
+}
+
+.status-done {
+  color: var(--Grey-200);
+}
+
+
+input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.todo__buttons {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  background-color: var(--Blue);
+  color: var(--White);
+  outline: none;
+  padding: 0.3rem 1rem;
+  text-align: center;
+  border-radius: 0.2rem;
+  cursor: pointer;
+  border: none;
+}
+
+#deleteBtn {
+  background-color: var(--Red);
+}
+
+
+.todo__editForm {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.todo__editForm[hidden] {
+  display: none;
+}
+
+.todo__editForm input,
+.todo__editForm textarea,
+.todo__editForm select {
+  padding: 0.4rem;
+  border: 1px solid var(--Grey-200);
+  border-radius: 0.2rem;
+  color: var(--Grey-500);
+}
+
+.todo__editForm textarea {
+  resize: none;
+}
+
+.done h2 {
+  text-decoration: line-through;
+  color: var(--Grey-200);
+}
+
+#todoEditMode[hidden] {
+  display: none;
+}
+
+.checkbox__div{
+  display: flex;
+  align-items: flex-end;
+  margin-top: 1.1rem;
+  gap: .5rem;
+}
+}
+
+/* RESPONSIVENESS */
+
+/* Mobile */
+@media (max-width: 480px) {
+  .todo__container {
+    max-width: 100%;
+  }
+
+  .todo__status {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+/* Tablet */
+@media (min-width: 481px) and (max-width: 768px) {
+  .todo__container {
+    max-width: 90%;
+  }
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .todo__status {
+    flex-direction: row;
+  }
+}
